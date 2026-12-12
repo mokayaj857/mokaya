@@ -1769,196 +1769,6 @@
 }
 
 /* --------------------------------------------------------------------------
-   Protocol Playground Section
-   -------------------------------------------------------------------------- */
-.playground-container {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.vm-tabs-track {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-}
-
-.vm-tab-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  white-space: nowrap;
-}
-
-.vm-tab-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--border-medium);
-}
-
-.vm-tab-btn.active {
-  background: var(--bg-elevated);
-  border-color: var(--accent-emerald);
-  color: var(--text-primary);
-}
-
-.vm-tab-name {
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-
-.vm-tab-badge {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  background: var(--bg-subtle);
-  padding: 2px 6px;
-  border-radius: var(--radius-xs);
-}
-
-.playground-console {
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  overflow: hidden;
-}
-
-.pg-console-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 18px;
-  background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.pg-header-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.pg-chip {
-  font-size: 0.72rem;
-  padding: 2px 8px;
-  border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-subtle);
-}
-
-.pg-project-link {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-}
-
-.pg-project-link strong {
-  color: var(--text-primary);
-}
-
-.pg-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.copy-code-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: var(--radius-xs);
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  font-size: 0.72rem;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.copy-code-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--border-medium);
-}
-
-.pg-launch-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-xs);
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  transition: all var(--transition-fast);
-}
-
-.pg-launch-link:hover {
-  color: var(--text-primary);
-  border-color: var(--border-medium);
-}
-
-.pg-code-viewport {
-  padding: 18px 22px;
-  overflow-x: auto;
-  max-height: 380px;
-  background: #050505;
-}
-
-[data-theme="light"] .pg-code-viewport {
-  background: #fbfbfc;
-}
-
-.pg-code-block {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.65;
-  color: var(--text-primary);
-}
-
-.pg-console-footer {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  padding: 16px 20px;
-  background: var(--bg-subtle);
-  border-top: 1px solid var(--border-subtle);
-}
-
-@media (min-width: 640px) {
-  .pg-console-footer {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.pg-footer-col {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.pg-footer-lbl {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-}
-
-.pg-footer-val {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  line-height: 1.45;
-}
-
-/* --------------------------------------------------------------------------
    Fullscreen Image Lightbox Modal
    -------------------------------------------------------------------------- */
 .lightbox-overlay {
@@ -3976,11 +3786,19 @@
     0 12px 32px rgba(0, 0, 0, 0.06);
 }
 
-.milestones-banner-header {
+.milestones-simple-header {
   display: flex;
   flex-direction: column;
   gap: 18px;
   margin-bottom: 24px;
+}
+
+@media (min-width: 900px) {
+  .milestones-simple-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
 }
 
 .milestone-gold-badge {
@@ -3998,122 +3816,192 @@
   color: #b45309;
 }
 
-.milestone-summary-chip {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-medium);
-  color: var(--text-primary);
-}
-
-[data-theme="light"] .milestone-summary-chip {
-  background: rgba(0, 0, 0, 0.04);
-}
-
 .milestones-filter-row {
   margin-bottom: 0;
+  flex-shrink: 0;
 }
 
-.milestones-bento-grid {
+/* Chronological Honor Ledger */
+.milestones-ledger-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ledger-row-card {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-@media (min-width: 768px) {
-  .milestones-bento-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.milestone-award-card {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 18px;
+  gap: 12px;
+  padding: 18px 20px;
   border-radius: var(--radius-md);
   background: var(--bg-subtle);
-  border: 1px solid var(--border-medium);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), background var(--transition-fast);
 }
 
-.milestone-award-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(251, 191, 36, 0.48);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-}
-
-[data-theme="light"] .milestone-award-card:hover {
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
-}
-
-.milestone-award-card.milestone-lead-card {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-card) 55%);
-  border: 1px solid rgba(251, 191, 36, 0.42);
-}
-
-@media (min-width: 768px) {
-  .milestone-award-card.milestone-lead-card {
-    grid-column: span 2;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+@media (min-width: 780px) {
+  .ledger-row-card {
+    grid-template-columns: 132px minmax(0, 1fr) auto;
     align-items: center;
     gap: 24px;
-    padding: 20px;
+    padding: 18px 22px;
   }
 }
 
-.milestone-media-box {
+.ledger-row-card:hover {
+  border-color: var(--border-active);
+  background: var(--bg-card-hover);
+  transform: translateY(-1px);
+}
+
+/* Lead Distinction Highlight (IEEE Connecting the Unconnected — Project Ntulelenet) */
+.ledger-row-card.ledger-lead-card {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-card) 45%);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  border-left: 3px solid #fbbf24;
+}
+
+[data-theme="light"] .ledger-row-card.ledger-lead-card {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.09) 0%, #ffffff 50%);
+  border-color: rgba(217, 119, 6, 0.42);
+  border-left: 3px solid #d97706;
+}
+
+/* Mouse-Tracking Radial Spotlight */
+.ledger-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--mx, -400px) var(--my, -400px),
+    rgba(251, 191, 36, 0.07),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.ledger-row-card:hover .ledger-spotlight {
+  opacity: 1;
+}
+
+.ledger-timeline-col {
+  display: none;
+}
+
+@media (min-width: 780px) {
+  .ledger-timeline-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-right: 14px;
+    border-right: 1px solid var(--border-subtle);
+  }
+}
+
+.ledger-index {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.ledger-node-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin: 2px 0;
+}
+
+.ledger-node-dot.tier-gold { background: #fbbf24; }
+.ledger-node-dot.tier-silver { background: #a1a1aa; }
+.ledger-node-dot.tier-accent { background: #38bdf8; }
+
+.ledger-date-col {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ledger-body-col {
   position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: #09090b;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 10px 24px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
-}
-
-.milestone-media-box.lead-media {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-}
-
-.milestone-media-box.card-media {
-  width: 100%;
-  height: 170px;
-}
-
-.milestone-media-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.55s var(--ease-out);
-}
-
-.milestone-media-box:hover .milestone-media-img {
-  transform: scale(1.045);
-}
-
-.milestone-card-content {
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
   min-width: 0;
-  flex: 1;
 }
 
-.milestone-top-meta {
+.ledger-top-line {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
   flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ledger-org-chip,
+.ledger-mobile-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 780px) {
+  .ledger-mobile-date {
+    display: none;
+  }
+}
+
+.ledger-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.ledger-lead-card .ledger-title {
+  font-size: 1.12rem;
+}
+
+.ledger-project-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+[data-theme="light"] .ledger-project-name {
+  color: #b45309;
+}
+
+.ledger-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 740px;
+}
+
+.ledger-links-col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (min-width: 780px) {
+  .ledger-links-col {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+  }
 }
 
 .milestone-rank-pill {

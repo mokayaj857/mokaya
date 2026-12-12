@@ -25,7 +25,6 @@ export default function Navbar({
   const navLinks = [
     { label: 'Milestones', href: '#milestones' },
     { label: 'Work', href: '#projects' },
-    { label: 'Multi-VM', href: '#playground' },
     { label: 'Stack', href: '#stack' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' }

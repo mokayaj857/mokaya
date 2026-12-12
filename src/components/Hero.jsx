@@ -58,7 +58,7 @@ export default function Hero() {
       <div className="hero-actions-row">
         <a href="#milestones" className="btn-primary">
           <Trophy size={14} />
-          <span>8× Awards &amp; Milestones</span>
+          <span>Milestones &amp; Distinctions</span>
         </a>
 
         <a href="#projects" className="btn-secondary">

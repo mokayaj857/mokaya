@@ -3,7 +3,6 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Milestones from './components/Milestones';
 import Projects from './components/Projects';
-import ProtocolPlayground from './components/ProtocolPlayground';
 import EngineeringFocus from './components/EngineeringFocus';
 import Bio from './components/Bio';
 import Contact from './components/Contact';
@@ -92,7 +91,6 @@ export default function App() {
         <Hero />
         <Milestones />
         <Projects />
-        <ProtocolPlayground />
         <EngineeringFocus />
         <Bio />
         <Contact />
