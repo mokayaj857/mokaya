@@ -123,7 +123,8 @@ Opening John Mokaya's visual archive & photography snapshots (Nairobi, hackathon
           text: `JOHN MOKAYA MOGAKA:
   Role:       Full Stack Engineer · Web3 & Distributed Systems
   Experience: Smart contract engineering, BEAM actor concurrency, React UI craft.
-  Honors:     Avalanche DAO Kenya Hackathon Distinction
+  Honors:     IEEE Connecting the Unconnected 1st Winner (Project Ntulelenet)
+              Avalanche DAO Kenya Hackathon Winner (1st Place)
   Ethos:      Advancing software craft for the tangible benefit of humanity.`
         });
         break;

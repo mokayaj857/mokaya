@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { projects } from '../data/portfolioData';
 import {
-  ExternalLink, Maximize2, X, Globe, ZoomIn, ZoomOut, RotateCcw
+  ExternalLink, Maximize2, X, Globe, ZoomIn, ZoomOut, RotateCcw, Lock
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { sound } from '../utils/sound';
@@ -40,14 +40,14 @@ function ProjectCard({ project, onOpenLightbox }) {
       {/* Visual Showcase (Left/Top) */}
       <div className="compact-visual-frame">
         <div className="compact-mockup-header">
-          <div className="compact-dots">
-            <span className="dot red"></span>
-            <span className="dot yellow"></span>
-            <span className="dot green"></span>
+          <div className="compact-dots" aria-hidden="true">
+            <span className="dot stud"></span>
+            <span className="dot stud"></span>
+            <span className="dot stud"></span>
           </div>
 
           <div className="compact-url-pill mono">
-            <span className="lock-icon">🔒</span>
+            <Lock size={10} className="lock-icon-svg" />
             <span className="url-text">
               {project.liveUrl
                 ? project.liveUrl.replace('https://', '')
@@ -91,14 +91,35 @@ function ProjectCard({ project, onOpenLightbox }) {
           onClick={() => onOpenLightbox(project, activeImageIndex)}
           role="button"
           tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onOpenLightbox(project, activeImageIndex);
+            }
+          }}
           title="Click to expand high-resolution asset in Lightbox"
         >
+          {/* Ambient color-matched screen backlight */}
           <img
             src={currentImage}
-            alt={`${project.title} - ${project.subtitle}`}
-            className="compact-project-img"
+            alt=""
+            aria-hidden="true"
+            className="compact-ambient-backdrop"
             loading="lazy"
           />
+          <div className="compact-ambient-vignette" aria-hidden="true" />
+
+          {/* Physical Display Frame + Screenshot */}
+          <div className="compact-screen-bezel">
+            <img
+              src={currentImage}
+              alt={`${project.title} - ${project.subtitle}`}
+              className="compact-project-img"
+              loading="lazy"
+            />
+            <div className="compact-glass-sheen" aria-hidden="true" />
+          </div>
+
           <div className="compact-viewport-curtain">
             <span className="curtain-pill mono">
               <Maximize2 size={12} />
@@ -340,7 +361,17 @@ export default function Projects() {
               </div>
             </div>
 
-            <div className="lightbox-image-container">
+            <div className="lightbox-image-container studio-display-lightbox">
+              <img
+                src={
+                  lightboxData.project.images && lightboxData.project.images.length > 1
+                    ? lightboxData.project.images[lightboxData.imageIndex]
+                    : lightboxData.project.image
+                }
+                alt=""
+                aria-hidden="true"
+                className="lightbox-ambient-backdrop"
+              />
               <img
                 src={
                   lightboxData.project.images && lightboxData.project.images.length > 1
@@ -348,7 +379,7 @@ export default function Projects() {
                     : lightboxData.project.image
                 }
                 alt={`${lightboxData.project.title} high-resolution screenshot`}
-                className="lightbox-full-img"
+                className="lightbox-full-img realistic-frame-img"
                 style={{ transform: `scale(${zoomLevel})` }}
               />
             </div>

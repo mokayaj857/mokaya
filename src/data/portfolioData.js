@@ -6,6 +6,10 @@ import bimaImg from '../assets/Bima.png';
 import skillreceiptImg from '../assets/skillreceipt.png';
 import hashmarkImg from '../assets/hashmark.png';
 import setiImg from '../assets/seti.png';
+import ntulelenetImg from '../assets/ntulelenet.jpg';
+import avalancheMilestoneImg from '../assets/milestone_avalanche.jpg';
+import telemetryMilestoneImg from '../assets/milestone_telemetry.jpg';
+import multivmMilestoneImg from '../assets/milestone_multivm.jpg';
 
 export const personalInfo = {
   name: "John Mokaya",
@@ -47,18 +51,51 @@ export const personalInfo = {
   ],
   highlights: [
     {
+      title: "IEEE Connecting the Unconnected — 1st Place Winner",
+      project: "Project Ntulelenet",
+      organization: "IEEE",
+      badge: "1ST WINNER",
+      year: "IEEE Distinction",
+      featured: true,
+      image: ntulelenetImg,
+      imageAlt: "Project Ntulelenet portable solar wireless connectivity relay serving nomadic pastoralist communities",
+      caption: "Field Infrastructure · Pastoralist Corridors",
+      description: "First-place winner in the IEEE Connecting the Unconnected Challenge with Project Ntulelenet — bringing resilient, portable off-grid connectivity to pastoralist communities that move from place to place."
+    },
+    {
       title: "Avalanche DAO Kenya Hackathon Winner",
+      project: "Anti-Scalping Protocol",
+      organization: "Avalanche DAO",
+      badge: "1ST PLACE",
       year: "2025",
+      featured: false,
+      image: avalancheMilestoneImg,
+      imageAlt: "Avalanche DAO Kenya hackathon workstation and first-place award trophy",
+      caption: "Smart Contract Engineering · Nairobi",
       description: "First-place distinction for engineering anti-scalping digital ticketing infrastructure with automated price ceilings."
     },
     {
       title: "Distributed Water Telemetry Architecture",
+      project: "Telemetry Node Mesh",
+      organization: "Elixir / IoT",
+      badge: "SYSTEMS",
       year: "2024",
+      featured: false,
+      image: telemetryMilestoneImg,
+      imageAlt: "ESP32 water flow telemetry hardware board and LoRa antenna on engineering mat",
+      caption: "Hardware & BEAM Concurrency",
       description: "Engineered concurrent telemetry ingestion with Elixir/Phoenix process supervision, handling high-throughput sensor streams."
     },
     {
       title: "Multi-VM Protocol Implementations",
+      project: "Cross-Runtime Ledger Suite",
+      organization: "Multi-Chain",
+      badge: "PRODUCTION",
       year: "2025 – 2026",
+      featured: false,
+      image: multivmMilestoneImg,
+      imageAlt: "Anodized aluminum Studio Display showing distributed node topology and systems code",
+      caption: "Base · Sui · Hedera · Stellar · Nostr",
       description: "Implemented smart contracts and state machines across multiple blockchain execution environments including Base, Sui, Hedera, Stellar, and Bitcoin/Nostr."
     }
   ]
