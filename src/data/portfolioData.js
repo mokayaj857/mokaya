@@ -9,7 +9,6 @@ import setiImg from '../assets/seti.png';
 import ntulelenetImg from '../assets/ntulelenet.jpg';
 import avalancheMilestoneImg from '../assets/milestone_avalanche.jpg';
 import telemetryMilestoneImg from '../assets/milestone_telemetry.jpg';
-import multivmMilestoneImg from '../assets/milestone_multivm.jpg';
 
 export const personalInfo = {
   name: "John Mokaya",
@@ -51,52 +50,147 @@ export const personalInfo = {
   ],
   highlights: [
     {
-      title: "IEEE Connecting the Unconnected — 1st Place Winner",
+      id: "ieee-ctu-2025",
+      title: "1st Place Winner – IEEE Connecting the Unconnected",
       project: "Project Ntulelenet",
-      organization: "IEEE",
-      badge: "1ST WINNER",
-      year: "IEEE Distinction",
+      organization: "IEEE CTU Challenge",
+      badge: "1ST PLACE WINNER",
+      rankTier: "gold",
+      domain: "connectivity",
+      year: "2025",
+      dateLabel: "2025",
       featured: true,
       image: ntulelenetImg,
-      imageAlt: "Project Ntulelenet portable solar wireless connectivity relay serving nomadic pastoralist communities",
-      caption: "Field Infrastructure · Pastoralist Corridors",
-      description: "First-place winner in the IEEE Connecting the Unconnected Challenge with Project Ntulelenet — bringing resilient, portable off-grid connectivity to pastoralist communities that move from place to place."
+      imageAlt: "Project Ntulelenet portable solar wireless relay serving nomadic pastoralist communities",
+      caption: "Pastoralist Connectivity · Field Infrastructure",
+      description: "Awarded 1st Place globally in the IEEE Connecting the Unconnected Challenge for Project Ntulelenet — portable connectivity infrastructure serving nomadic pastoralist communities moving from place to place.",
+      links: [
+        { label: "IEEE 2025 Winners", url: "https://ctu.ieee.org/challenge/2025-ctu-challenge-winners/" },
+        { label: "Announcement", url: "https://lnkd.in/p/dfvauXYf" }
+      ]
     },
     {
-      title: "Avalanche DAO Kenya Hackathon Winner",
-      project: "Anti-Scalping Protocol",
-      organization: "Avalanche DAO",
+      id: "kenya-tech-ai-2026",
+      title: "1st Place – Kenya Tech AI Challenge 2026",
+      project: "Team Bizwave",
+      organization: "Kenya Tech AI Challenge",
       badge: "1ST PLACE",
+      rankTier: "gold",
+      domain: "ai",
+      year: "2026",
+      dateLabel: "11–14 Nov 2026",
+      featured: true,
+      description: "Recognised 1st Place with Team Bizwave for developing an AI-enabled solution addressing fragmented business systems for SMEs.",
+      links: [
+        { label: "View Award Post", url: "https://lnkd.in/p/dQeC_DMP" }
+      ]
+    },
+    {
+      id: "innovation-week-2026",
+      title: "1st Place – South Eastern & Metropolitan Innovation Week 2026",
+      project: "Team DroneVerse · Agritech Track",
+      organization: "Agritech Track",
+      badge: "1ST PLACE",
+      rankTier: "gold",
+      domain: "ai",
+      year: "2026",
+      dateLabel: "16–20 Nov 2026",
+      featured: false,
+      description: "Recognised 1st Place in the Agritech Track with Team DroneVerse for engineering an AI-powered agricultural monitoring solution.",
+      links: [
+        { label: "View Award Post", url: "https://lnkd.in/p/dRA3DpN7" }
+      ]
+    },
+    {
+      id: "african-blockchain-2025",
+      title: "Winner – African Blockchain Championship",
+      project: "EventVax · Avalanche",
+      organization: "Avalanche",
+      badge: "WINNER",
+      rankTier: "gold",
+      domain: "blockchain",
       year: "2025",
+      dateLabel: "March 2025",
       featured: false,
       image: avalancheMilestoneImg,
-      imageAlt: "Avalanche DAO Kenya hackathon workstation and first-place award trophy",
-      caption: "Smart Contract Engineering · Nairobi",
-      description: "First-place distinction for engineering anti-scalping digital ticketing infrastructure with automated price ceilings."
+      imageAlt: "EventVax Avalanche smart contract architecture and award trophy",
+      caption: "EventVax · Avalanche Ticketing",
+      description: "Recognised as Winner for EventVax, an Avalanche blockchain-based event ticketing solution.",
+      links: [
+        { label: "Championship Proof", url: "https://lnkd.in/p/dNGD5ni8" },
+        { label: "Highlight Post", url: "https://lnkd.in/p/dvHnvCSV" }
+      ]
     },
     {
-      title: "Distributed Water Telemetry Architecture",
-      project: "Telemetry Node Mesh",
-      organization: "Elixir / IoT",
-      badge: "SYSTEMS",
+      id: "bima-community-award",
+      title: "Community Vote Award ($500) – BIMA",
+      project: "BIMA · Co-built with Joseph Okumu",
+      organization: "Devpost Track",
+      badge: "$500 AWARD",
+      rankTier: "accent",
+      domain: "blockchain",
+      year: "2025",
+      dateLabel: "Community Vote",
+      featured: false,
+      image: bimaImg,
+      imageAlt: "BIMA decentralized land ownership platform interface",
+      caption: "Hedera Land Rights Platform",
+      description: "Awarded the $500 Community Vote prize for BIMA — a blockchain-powered land ownership platform making property rights transparent, verifiable, and secure.",
+      links: [
+        { label: "Devpost Project", url: "https://lnkd.in/dUdNZXps" },
+        { label: "Announcement", url: "https://lnkd.in/p/dzi2jYMg" }
+      ]
+    },
+    {
+      id: "tech-expo-2024",
+      title: "1st Place Winner – Tech Expo 3.0 Hackathon",
+      project: "Visitor Management System (CV + ICP)",
+      organization: "University of Nairobi Towers",
+      badge: "1ST PLACE",
+      rankTier: "gold",
+      domain: "ai",
       year: "2024",
+      dateLabel: "6 Nov 2024",
+      featured: false,
+      description: "Won 1st Place at Tech Expo 3.0 Hackathon hosted at University of Nairobi Towers for a Visitor Management System integrating Computer Vision and ICP blockchain for secure, streamlined data storage.",
+      links: [
+        { label: "Hackathon Post", url: "https://lnkd.in/p/dGCsiUJm" }
+      ]
+    },
+    {
+      id: "angaza-2024",
+      title: "2nd Place – Angaza Smart City Hackathon",
+      project: "Rolax · Water Leak Prevention IoT",
+      organization: "iHub Nairobi",
+      badge: "2ND PLACE",
+      rankTier: "silver",
+      domain: "connectivity",
+      year: "2024",
+      dateLabel: "15 Jul 2024",
       featured: false,
       image: telemetryMilestoneImg,
-      imageAlt: "ESP32 water flow telemetry hardware board and LoRa antenna on engineering mat",
-      caption: "Hardware & BEAM Concurrency",
-      description: "Engineered concurrent telemetry ingestion with Elixir/Phoenix process supervision, handling high-throughput sensor streams."
+      imageAlt: "Rolax ESP32 IoT water flow telemetry and leak detection hardware node",
+      caption: "iHub Nairobi · IoT Hardware",
+      description: "Emerged in 2nd position at the Angaza Smart City Hackathon in iHub Nairobi for Rolax, an IoT water pipe monitoring system engineered for leak prevention.",
+      links: [
+        { label: "View Post", url: "https://lnkd.in/p/dVJdCz4S" }
+      ]
     },
     {
-      title: "Multi-VM Protocol Implementations",
-      project: "Cross-Runtime Ledger Suite",
-      organization: "Multi-Chain",
-      badge: "PRODUCTION",
-      year: "2025 – 2026",
+      id: "ieee-cass-2023",
+      title: "Winner – IEEE CASS 2023 Seasonal School",
+      project: "ROLAX · IoT Livestock Tracking",
+      organization: "IEEE CASS",
+      badge: "WINNER",
+      rankTier: "gold",
+      domain: "connectivity",
+      year: "2023",
+      dateLabel: "2023",
       featured: false,
-      image: multivmMilestoneImg,
-      imageAlt: "Anodized aluminum Studio Display showing distributed node topology and systems code",
-      caption: "Base · Sui · Hedera · Stellar · Nostr",
-      description: "Implemented smart contracts and state machines across multiple blockchain execution environments including Base, Sui, Hedera, Stellar, and Bitcoin/Nostr."
+      description: "Recognised as Winner at the IEEE CASS 2023 Seasonal School for ROLAX, an IoT-based livestock tracking solution.",
+      links: [
+        { label: "View Award Post", url: "https://lnkd.in/p/d-mh3u9e" }
+      ]
     }
   ]
 };

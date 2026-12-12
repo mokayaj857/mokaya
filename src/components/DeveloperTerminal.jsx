@@ -123,8 +123,14 @@ Opening John Mokaya's visual archive & photography snapshots (Nairobi, hackathon
           text: `JOHN MOKAYA MOGAKA:
   Role:       Full Stack Engineer · Web3 & Distributed Systems
   Experience: Smart contract engineering, BEAM actor concurrency, React UI craft.
-  Honors:     IEEE Connecting the Unconnected 1st Winner (Project Ntulelenet)
-              Avalanche DAO Kenya Hackathon Winner (1st Place)
+  Honors:     1st Place – IEEE Connecting the Unconnected 2025 (Project Ntulelenet)
+              1st Place – Kenya Tech AI Challenge 2026 (Team Bizwave)
+              1st Place – SE & Metropolitan Innovation Week 2026 Agritech (Team DroneVerse)
+              Winner    – African Blockchain Championship (EventVax · Avalanche)
+              Winner    – Community Vote $500 Award (BIMA)
+              1st Place – Tech Expo 3.0 Hackathon (Visitor Management System)
+              2nd Place – Angaza Smart City Hackathon (Rolax Water Leak IoT)
+              Winner    – IEEE CASS 2023 Seasonal School (ROLAX Livestock IoT)
   Ethos:      Advancing software craft for the tangible benefit of humanity.`
         });
         break;

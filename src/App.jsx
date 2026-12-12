@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Milestones from './components/Milestones';
 import Projects from './components/Projects';
 import ProtocolPlayground from './components/ProtocolPlayground';
 import EngineeringFocus from './components/EngineeringFocus';
@@ -89,6 +90,7 @@ export default function App() {
       {/* Main Single-Column Document Flow */}
       <main className="container">
         <Hero />
+        <Milestones />
         <Projects />
         <ProtocolPlayground />
         <EngineeringFocus />

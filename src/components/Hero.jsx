@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowDown, Mail, MapPin } from 'lucide-react';
+import { ArrowDown, Mail, MapPin, Trophy } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 
@@ -56,7 +56,12 @@ export default function Hero() {
 
       {/* Action Links & Socials */}
       <div className="hero-actions-row">
-        <a href="#projects" className="btn-primary">
+        <a href="#milestones" className="btn-primary">
+          <Trophy size={14} />
+          <span>8× Awards &amp; Milestones</span>
+        </a>
+
+        <a href="#projects" className="btn-secondary">
           <span>Explore Works</span>
           <ArrowDown size={14} />
         </a>

@@ -3955,6 +3955,352 @@
 }
 
 /* --------------------------------------------------------------------------
+   Highlighted Milestones & Distinctions Showcase Section
+   -------------------------------------------------------------------------- */
+.milestones-spotlight-section {
+  position: relative;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.06) 0%, rgba(13, 13, 15, 0.72) 28%, var(--bg-card) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 191, 36, 0.22),
+    0 20px 48px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="light"] .milestones-spotlight-section {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, #ffffff 35%);
+  border-color: rgba(217, 119, 6, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 32px rgba(0, 0, 0, 0.06);
+}
+
+.milestones-banner-header {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.milestone-gold-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #fbbf24;
+}
+
+[data-theme="light"] .milestone-gold-badge {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(217, 119, 6, 0.4);
+  color: #b45309;
+}
+
+.milestone-summary-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .milestone-summary-chip {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.milestones-filter-row {
+  margin-bottom: 0;
+}
+
+.milestones-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .milestones-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.milestone-award-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.milestone-award-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(251, 191, 36, 0.48);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] .milestone-award-card:hover {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+}
+
+.milestone-award-card.milestone-lead-card {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-card) 55%);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+}
+
+@media (min-width: 768px) {
+  .milestone-award-card.milestone-lead-card {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+  }
+}
+
+.milestone-media-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 24px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.milestone-media-box.lead-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.milestone-media-box.card-media {
+  width: 100%;
+  height: 170px;
+}
+
+.milestone-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.milestone-media-box:hover .milestone-media-img {
+  transform: scale(1.045);
+}
+
+.milestone-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.milestone-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.milestone-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+}
+
+.milestone-rank-pill.tier-gold {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fbbf24;
+}
+
+[data-theme="light"] .milestone-rank-pill.tier-gold {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(217, 119, 6, 0.4);
+  color: #b45309;
+}
+
+.milestone-rank-pill.tier-silver {
+  background: rgba(228, 228, 231, 0.14);
+  border: 1px solid rgba(228, 228, 231, 0.35);
+  color: #e4e4e7;
+}
+
+[data-theme="light"] .milestone-rank-pill.tier-silver {
+  background: rgba(0, 0, 0, 0.07);
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #27272a;
+}
+
+.milestone-rank-pill.tier-accent {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+}
+
+[data-theme="light"] .milestone-rank-pill.tier-accent {
+  color: #0284c7;
+}
+
+.milestone-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.milestone-card-title {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.milestone-lead-card .milestone-card-title {
+  font-size: 1.24rem;
+}
+
+.milestone-org-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.milestone-project-name {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.milestone-sep {
+  color: var(--text-faint);
+}
+
+.milestone-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.milestone-card-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.milestone-links-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.milestone-proof-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+[data-theme="light"] .milestone-proof-link {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.milestone-proof-link:hover {
+  background: var(--text-primary);
+  color: var(--bg-page);
+  border-color: var(--text-primary);
+}
+
+/* Bio Quick CTA to Milestones */
+.bio-awards-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.07);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all var(--transition-smooth);
+}
+
+.bio-awards-cta:hover {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.55);
+  transform: translateY(-1px);
+}
+
+.bio-awards-cta-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bio-trophy-icon {
+  color: #fbbf24;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .bio-trophy-icon {
+  color: #b45309;
+}
+
+.bio-awards-cta-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bio-awards-cta-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .milestones-spotlight-section {
+    padding: 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Contact Section (Direct Inbox & Creative Online Presence)
    -------------------------------------------------------------------------- */
 .contact-grid {
