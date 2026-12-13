@@ -1,8 +1,10 @@
-import importlib.util
 import os
 from pathlib import Path
 
-from decouple import Csv, config
+import dj_database_url
+from decouple import Config as DecoupleConfig
+from decouple import Csv, RepositoryEnv, config
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -35,11 +37,9 @@ INSTALLED_APPS = [
     "apps.contact",
 ]
 
-HAS_WHITENOISE = importlib.util.find_spec("whitenoise") is not None
-
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    *(["whitenoise.middleware.WhiteNoiseMiddleware"] if HAS_WHITENOISE else []),
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -69,6 +69,17 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
+def _resolve_database_url():
+    """Return DATABASE_URL from process env, backend/.env, or root .env.local (populated by Neon CLI)."""
+    env_url = os.environ.get("DATABASE_URL") or config("DATABASE_URL", default="")
+    if env_url:
+        return env_url
+    root_env_local = BASE_DIR.parent / ".env.local"
+    if root_env_local.exists():
+        return DecoupleConfig(RepositoryEnv(str(root_env_local)))("DATABASE_URL", default="")
+    return ""
+
+
 if os.environ.get("TEST_DB_ENGINE") == "sqlite":
     DATABASES = {
         "default": {
@@ -77,21 +88,36 @@ if os.environ.get("TEST_DB_ENGINE") == "sqlite":
         }
     }
 else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.postgresql",
-            "NAME": config("DB_NAME"),
-            "USER": config("DB_USER"),
-            "PASSWORD": config("DB_PASSWORD"),
-            "HOST": config("DB_HOST", default="localhost"),
-            "PORT": config("DB_PORT", default="5432"),
-            "ATOMIC_REQUESTS": True,
-            "CONN_MAX_AGE": config("DB_CONN_MAX_AGE", default=60, cast=int),
-            "OPTIONS": {
-                "connect_timeout": 5,
-            },
+    database_url = _resolve_database_url()
+    if database_url:
+        database_config = dj_database_url.parse(
+            database_url,
+            conn_max_age=config("DB_CONN_MAX_AGE", default=60, cast=int),
+            ssl_require=not DEBUG,
+        )
+        database_config["ATOMIC_REQUESTS"] = True
+        database_config["DISABLE_SERVER_SIDE_CURSORS"] = "-pooler" in database_config["HOST"]
+        DATABASES = {
+            "default": database_config,
         }
-    }
+    elif not DEBUG:
+        raise ImproperlyConfigured("DATABASE_URL must be set when DEBUG=False.")
+    else:
+        DATABASES = {
+            "default": {
+                "ENGINE": "django.db.backends.postgresql",
+                "NAME": config("DB_NAME"),
+                "USER": config("DB_USER"),
+                "PASSWORD": config("DB_PASSWORD"),
+                "HOST": config("DB_HOST", default="localhost"),
+                "PORT": config("DB_PORT", default="5432"),
+                "ATOMIC_REQUESTS": True,
+                "CONN_MAX_AGE": config("DB_CONN_MAX_AGE", default=60, cast=int),
+                "OPTIONS": {
+                    "connect_timeout": 5,
+                },
+            }
+        }
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -115,18 +141,34 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
-if HAS_WHITENOISE and not DEBUG:
-    STORAGES = {
-        "default": {
-            "BACKEND": "django.core.files.storage.FileSystemStorage",
-        },
-        "staticfiles": {
-            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-        },
-    }
-
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+STORAGES = {
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
+MEDIA_STORAGE_BUCKET = config("AWS_STORAGE_BUCKET_NAME", default="")
+if not DEBUG and os.environ.get("TEST_DB_ENGINE") != "sqlite":
+    if not MEDIA_STORAGE_BUCKET:
+        raise ImproperlyConfigured(
+            "AWS_STORAGE_BUCKET_NAME must be set when DEBUG=False; "
+            "configure an S3-compatible media bucket for production."
+        )
+    AWS_STORAGE_BUCKET_NAME = MEDIA_STORAGE_BUCKET
+    AWS_S3_REGION_NAME = config("AWS_S3_REGION_NAME", default="us-east-1")
+    AWS_S3_ENDPOINT_URL = config("AWS_S3_ENDPOINT_URL", default="") or None
+    AWS_S3_CUSTOM_DOMAIN = config("AWS_S3_CUSTOM_DOMAIN", default="") or None
+    AWS_DEFAULT_ACL = None
+    AWS_QUERYSTRING_AUTH = False
+    AWS_S3_FILE_OVERWRITE = False
+    STORAGES["default"] = {"BACKEND": "storages.backends.s3.S3Storage"}
+else:
+    STORAGES["default"] = {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    }
 
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024  # 5 MB
 DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024  # 5 MB
