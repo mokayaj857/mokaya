@@ -12,7 +12,7 @@ from drf_spectacular.views import (
 from apps.health import HealthCheckView
 
 urlpatterns = [
-    path("", RedirectView.as_view(url=reverse_lazy("swagger-ui")), name="home"),
+    path("", RedirectView.as_view(url=reverse_lazy("swagger-ui"), permanent=False), name="home"),
     path("admin/", admin.site.urls),
     path("api/health/", HealthCheckView.as_view(), name="api-health"),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),

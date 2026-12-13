@@ -96,7 +96,7 @@ else:
             ssl_require=not DEBUG,
         )
         database_config["ATOMIC_REQUESTS"] = True
-        database_config["DISABLE_SERVER_SIDE_CURSORS"] = "-pooler" in database_config["HOST"]
+        database_config["DISABLE_SERVER_SIDE_CURSORS"] = "-pooler" in (database_config.get("HOST") or "")
         DATABASES = {
             "default": database_config,
         }
