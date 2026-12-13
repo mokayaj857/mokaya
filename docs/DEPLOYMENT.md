@@ -14,14 +14,14 @@ Do not deploy until ready and environment secrets are provisioned.
    - `ALLOWED_HOSTS`: the Render hostname (for example, `your-service.onrender.com`) and any API custom domain.
    - `CORS_ALLOWED_ORIGINS`: exact frontend origins, such as `https://mogakamokaya.tech`.
    - `CSRF_TRUSTED_ORIGINS`: HTTPS frontend/API origins used for Django admin or session-authenticated requests.
-   - `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_REGION_NAME`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` for an S3-compatible media bucket. Set `AWS_S3_ENDPOINT_URL` and `AWS_S3_CUSTOM_DOMAIN` when required by the provider. The bucket or custom domain must serve portfolio images publicly; the app deliberately fails to start in production without a configured bucket.
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` from your Cloudinary dashboard. The app deliberately fails to start in production if these are missing.
 4. Set the start command to:
    ```sh
    python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120
    ```
 5. Set the health check path to `/api/health/`.
 
-The Render filesystem is not used for production media; configure durable S3-compatible object storage. Static files are served through WhiteNoise.
+The Render filesystem is not used for production media; uploads are stored in Cloudinary. Static files are served through WhiteNoise.
 
 ---
 
@@ -68,7 +68,7 @@ The container runs `migrate --noinput`, `collectstatic --noinput`, and launches 
    sudo certbot --nginx -d api.mogakamokaya.tech
    ```
 3. Static files are served via WhiteNoise (`CompressedManifestStaticFilesStorage`) and/or Nginx `/static/`.
-4. Uploaded project screenshots (`MEDIA_ROOT`) persist in the Docker volume `media_files` (or switch `STORAGES["default"]` to S3/Cloudflare R2 via `django-storages` if scaling horizontally).
+4. Uploaded project screenshots are stored in Cloudinary when `DEBUG=False`; local development uses `MEDIA_ROOT`.
 
 ---
 

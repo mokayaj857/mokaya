@@ -1,9 +1,10 @@
 asgiref==3.13.0
 attrs==26.1.0
+cloudinary==1.48.0
 Django==6.1.4
 dj-database-url==2.3.0
 django-cors-headers==4.9.0
-django-storages[s3]==1.14.6
+django-cloudinary-storage==0.3.0
 djangorestframework==3.18.3
 drf-spectacular==0.30.0
 gunicorn==23.0.0

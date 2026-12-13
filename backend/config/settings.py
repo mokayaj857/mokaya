@@ -29,6 +29,8 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "drf_spectacular",
+    "cloudinary_storage",
+    "cloudinary",
     # Portfolio domain apps
     "apps.projects",
     "apps.skills",
@@ -150,21 +152,20 @@ STORAGES = {
     },
 }
 
-MEDIA_STORAGE_BUCKET = config("AWS_STORAGE_BUCKET_NAME", default="")
+CLOUDINARY_STORAGE = {
+    "CLOUD_NAME": config("CLOUDINARY_CLOUD_NAME", default=""),
+    "API_KEY": config("CLOUDINARY_API_KEY", default=""),
+    "API_SECRET": config("CLOUDINARY_API_SECRET", default=""),
+}
 if not DEBUG and os.environ.get("TEST_DB_ENGINE") != "sqlite":
-    if not MEDIA_STORAGE_BUCKET:
+    if not all(CLOUDINARY_STORAGE.values()):
         raise ImproperlyConfigured(
-            "AWS_STORAGE_BUCKET_NAME must be set when DEBUG=False; "
-            "configure an S3-compatible media bucket for production."
+            "Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and "
+            "CLOUDINARY_API_SECRET when DEBUG=False."
         )
-    AWS_STORAGE_BUCKET_NAME = MEDIA_STORAGE_BUCKET
-    AWS_S3_REGION_NAME = config("AWS_S3_REGION_NAME", default="us-east-1")
-    AWS_S3_ENDPOINT_URL = config("AWS_S3_ENDPOINT_URL", default="") or None
-    AWS_S3_CUSTOM_DOMAIN = config("AWS_S3_CUSTOM_DOMAIN", default="") or None
-    AWS_DEFAULT_ACL = None
-    AWS_QUERYSTRING_AUTH = False
-    AWS_S3_FILE_OVERWRITE = False
-    STORAGES["default"] = {"BACKEND": "storages.backends.s3.S3Storage"}
+    STORAGES["default"] = {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    }
 else:
     STORAGES["default"] = {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
