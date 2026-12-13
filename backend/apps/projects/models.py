@@ -5,7 +5,12 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q
 
-from apps.base import HEX_COLOR_VALIDATOR, TimeStampedModel, validate_string_list
+from apps.base import (
+    HEX_COLOR_VALIDATOR,
+    TimeStampedModel,
+    validate_image_upload,
+    validate_string_list,
+)
 
 
 class Project(TimeStampedModel):
@@ -91,7 +96,10 @@ class ProjectImage(TimeStampedModel):
         on_delete=models.CASCADE,
         related_name="images",
     )
-    image = models.ImageField(upload_to="projects/%Y/%m/")
+    image = models.ImageField(
+        upload_to="projects/%Y/%m/",
+        validators=[validate_image_upload],
+    )
     label = models.CharField(max_length=120, default="Platform Interface")
     alt_text = models.CharField(max_length=200, blank=True)
     is_primary = models.BooleanField(default=False)
