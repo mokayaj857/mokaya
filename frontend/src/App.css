@@ -371,11 +371,19 @@
   overflow-x: auto;
   padding-bottom: 8px;
   margin-bottom: 24px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.compact-filters-track::-webkit-scrollbar {
+  display: none;
 }
 
 .filter-chip {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   padding: 6px 14px;
   border-radius: var(--radius-full);
   background: var(--bg-card);
@@ -422,7 +430,7 @@
   transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .project-card-compact {
     grid-template-columns: 1.05fr 0.95fr;
     gap: 32px;
@@ -4872,6 +4880,24 @@
   .project-card-compact {
     padding: clamp(14px, 4vw, 20px);
     gap: 16px;
+  }
+
+  .compact-image-viewport {
+    height: clamp(176px, 52vw, 224px);
+    padding: 10px;
+  }
+
+  .compact-screen-bezel,
+  .compact-project-img {
+    max-height: 100%;
+  }
+
+  .compact-title {
+    font-size: clamp(1.25rem, 6vw, 1.55rem);
+  }
+
+  .compact-description {
+    font-size: 0.92rem;
   }
 
   .compact-mockup-header,
