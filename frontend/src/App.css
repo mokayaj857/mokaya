@@ -422,7 +422,7 @@
   border: 1px solid var(--border-subtle);
   padding: 20px 24px;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   align-items: center;
   overflow: hidden;
@@ -430,9 +430,9 @@
   transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .project-card-compact {
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 32px;
     padding: 22px 28px;
   }
@@ -4882,8 +4882,30 @@
     gap: 16px;
   }
 
+  .compact-visual-frame,
+  .compact-info-pane {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .compact-mockup-header {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .compact-url-pill {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .compact-toggle-group,
+  .compact-zoom-trigger {
+    flex: 0 0 auto;
+  }
+
   .compact-image-viewport {
-    height: clamp(176px, 52vw, 224px);
+    height: clamp(168px, 58vw, 240px);
     padding: 10px;
   }
 
@@ -4909,7 +4931,58 @@
 
   .compact-actions-row > a,
   .compact-actions-row > button {
+    flex: 1 1 140px;
+    justify-content: center;
     min-height: 42px;
+  }
+
+  .stage-console-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .stage-header-left {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stage-header-tabs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .stage-header-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .console-tab-btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+
+  .stage-header-right {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .stage-viewport-area {
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .stage-viewport-area > * {
+    min-width: 0;
   }
 
   .milestones-spotlight-section {
